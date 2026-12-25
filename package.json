@@ -1,0 +1,20 @@
+{
+  "name": "mirro-whiteboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "build:shared": "npm run build --workspace=@mirro/shared",
+    "build:server": "npm run build --workspace=@mirro/shared && npm run build --workspace=@mirro/server",
+    "build:web": "npm run build --workspace=@mirro/shared && npm run build --workspace=@mirro/web",
+    "build": "npm run build --workspace=@mirro/shared && npm run build --workspace=@mirro/server && npm run build --workspace=@mirro/web",
+    "dev:server": "npm run build --workspace=@mirro/shared && npm run dev --workspace=@mirro/server",
+    "dev:web": "npm run build --workspace=@mirro/shared && npm run dev --workspace=@mirro/web",
+    "start": "npm run start --workspace=@mirro/server"
+  }
+}
