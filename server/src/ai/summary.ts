@@ -66,7 +66,7 @@ Return ONLY valid JSON matching:
 
 export function summarizeWithHeuristics(
   input: SummaryInput,
-  stats: AISummaryResult['stats'],
+  stats: NonNullable<AISummaryResult['stats']>,
 ): AISummaryResult {
   const texts = input.objects
     .map((o) => (o.type === 'frame' ? o.title : o.text) ?? '')

@@ -76,7 +76,7 @@ function layoutBlueprint(
   title: string,
   description: string,
   nodes: BlueprintNode[],
-  edges: AIDiagramEdge[],
+  edges: Array<Omit<AIDiagramEdge, 'dashed'> & { dashed?: boolean }>,
 ): AIDiagramResult {
   const byLayer = new Map<number, BlueprintNode[]>();
   for (const n of nodes) {
